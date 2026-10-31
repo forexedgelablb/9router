@@ -1,0 +1,22 @@
+name: Import upstream 9Router source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import official source history
+        run: |
+          git remote add upstream https://github.com/decolua/9router.git
+          git fetch upstream master
+          git merge --allow-unrelated-histories --no-edit FETCH_HEAD
+          git push origin HEAD:main
