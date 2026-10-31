@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Import official source matching uploaded ZIP
+      - name: Import source matching the uploaded ZIP revision
         shell: bash
         run: |
           set -euo pipefail
@@ -25,6 +25,8 @@ jobs:
           git remote add upstream https://github.com/decolua/9router.git
           git fetch upstream master
           git merge --allow-unrelated-histories --no-edit -X theirs FETCH_HEAD
-          git rm -f .github/workflows/import-upstream.yml
+          # The GitHub Actions token cannot add upstream workflow files.
+          # Keep this importer and restore the three upstream workflow files separately later.
+          git rm -f .github/workflows/docker-publish.yml .github/workflows/gitbook-pages.yml .github/workflows/tray-binaries.yml
           git commit --amend --no-edit
           git push origin HEAD:main
